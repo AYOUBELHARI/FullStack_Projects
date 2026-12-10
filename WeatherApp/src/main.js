@@ -1,18 +1,17 @@
 const locationForm = document.querySelector('#location-form')
 const location = document.querySelector('#location')
-
 const locationPoint = document.querySelector('#location-point')
-
 const currentTemp = document.querySelector('#current-temp')
-
 const currentConditions = document.querySelector('#current-conditions')
 const feelsLike = document.querySelector('#feels-like')
 const humidity = document.querySelector('#humidity')
 const conditions = document.querySelector('#conditions')
-
 const todayMinmax = document.querySelector('#today-minmax')
 const tempMin = document.querySelector('#temp-min')
 const tempMax = document.querySelector('#temp-max')
+const unitToggle = document.querySelector('#unit-toggle')
+let currentWeather = null
+let currentUnit = 'C'
 
 async function fetchWeather(location) {
     try {
@@ -54,18 +53,44 @@ function processWeatherData(data) {
 
 function displayWeather(weather) {
     locationPoint.textContent = weather.location;
-    currentTemp.textContent = `${weather.current.temp}°C`;
-    feelsLike.textContent = `${weather.current.feelslike}°C`;
+    currentTemp.textContent = `${formatTemperature(weather.current.temp)}°${currentUnit}`;
+    feelsLike.textContent = `${formatTemperature(weather.current.feelslike)}°${currentUnit}`;
     humidity.textContent = `${weather.current.humidity}%`;
     conditions.textContent = weather.current.conditions;
-    tempMin.textContent = `${weather.today.tempmin}°C`;
-    tempMax.textContent = `${weather.today.tempmax}°C`;
+    tempMin.textContent = `${formatTemperature(weather.today.tempmin)}°${currentUnit}`;
+    tempMax.textContent = `${formatTemperature(weather.today.tempmax)}°${currentUnit}`;
 }
+
+function convertToFahrenheit(celsius) {
+    return (celsius * 9/5) + 32;
+}
+
+function formatTemperature(temperature) {
+    if (currentUnit === 'F') {
+        return convertToFahrenheit(temperature)
+    }
+    return temperature;
+}
+
+unitToggle.addEventListener('click', (event) => {
+    event.preventDefault();
+    if (currentUnit === 'C') {
+        currentUnit = 'F';
+        unitToggle.textContent = 'Switch to °C';
+    } else {
+        currentUnit = 'C';
+        unitToggle.textContent = 'Switch to °F';
+    }
+    if (currentWeather !== null) displayWeather(currentWeather)
+})
 
 locationForm.addEventListener('submit', (event) => {
     event.preventDefault();
     fetchWeather(location.value)
         .then(data => processWeatherData(data))
-        .then(data => displayWeather(data))
+        .then(data => {
+            currentWeather = data
+            displayWeather(currentWeather)
+        })
         .catch(error => console.log(error))
 })
