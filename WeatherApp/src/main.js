@@ -1,3 +1,5 @@
+import './style.css'
+
 const locationForm = document.querySelector('#location-form')
 const location = document.querySelector('#location')
 const locationPoint = document.querySelector('#location-point')
@@ -54,11 +56,11 @@ function processWeatherData(data) {
 function displayWeather(weather) {
     locationPoint.textContent = weather.location;
     currentTemp.textContent = `${formatTemperature(weather.current.temp)}°${currentUnit}`;
-    feelsLike.textContent = `${formatTemperature(weather.current.feelslike)}°${currentUnit}`;
-    humidity.textContent = `${weather.current.humidity}%`;
-    conditions.textContent = weather.current.conditions;
-    tempMin.textContent = `${formatTemperature(weather.today.tempmin)}°${currentUnit}`;
-    tempMax.textContent = `${formatTemperature(weather.today.tempmax)}°${currentUnit}`;
+    feelsLike.textContent = `Feels like: ${formatTemperature(weather.current.feelslike)}°${currentUnit}`;
+    humidity.textContent = `Humidity: ${weather.current.humidity}%`;
+    conditions.textContent = `Conditions: ${weather.current.conditions}`;
+    tempMin.textContent = `Low: ${formatTemperature(weather.today.tempmin)}°${currentUnit}`;
+    tempMax.textContent = `High: ${formatTemperature(weather.today.tempmax)}°${currentUnit}`;
 }
 
 function convertToFahrenheit(celsius) {
