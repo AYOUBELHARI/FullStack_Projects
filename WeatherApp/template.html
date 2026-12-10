@@ -8,9 +8,26 @@
 </head>
 <body>
     <form id="location-form">
-        <label for="location">Enter a city:</label>
-        <input type="text" id="location" name="location" required>
+        <label for="location"></label>
+        <input type="text" id="location" name="location" placeholder="Enter a city" required>
         <button type="submit">Get Weather</button>
     </form>
+
+    <section id="weather-display">
+        <h1 id="location-point"></h1>
+
+        <p id="current-temp"></p>
+
+        <section id="current-conditions">
+            <p id="feels-like"></p>
+            <p id="humidity"></p>
+            <p id="conditions"></p>
+        </section>
+
+        <section id="today-minmax">
+            <p id="temp-min"></p>
+            <p id="temp-max"></p>
+        </section>
+    </section>
 </body>
 </html>

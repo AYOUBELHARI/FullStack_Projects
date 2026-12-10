@@ -1,3 +1,19 @@
+const locationForm = document.querySelector('#location-form')
+const location = document.querySelector('#location')
+
+const locationPoint = document.querySelector('#location-point')
+
+const currentTemp = document.querySelector('#current-temp')
+
+const currentConditions = document.querySelector('#current-conditions')
+const feelsLike = document.querySelector('#feels-like')
+const humidity = document.querySelector('#humidity')
+const conditions = document.querySelector('#conditions')
+
+const todayMinmax = document.querySelector('#today-minmax')
+const tempMin = document.querySelector('#temp-min')
+const tempMax = document.querySelector('#temp-max')
+
 async function fetchWeather(location) {
     try {
         location = encodeURIComponent(location)
@@ -36,12 +52,20 @@ function processWeatherData(data) {
     }
 }
 
-const locationForm = document.querySelector('#location-form')
-const location = document.querySelector('#location')
+function displayWeather(weather) {
+    locationPoint.textContent = weather.location;
+    currentTemp.textContent = `${weather.current.temp}°C`;
+    feelsLike.textContent = `${weather.current.feelslike}°C`;
+    humidity.textContent = `${weather.current.humidity}%`;
+    conditions.textContent = weather.current.conditions;
+    tempMin.textContent = `${weather.today.tempmin}°C`;
+    tempMax.textContent = `${weather.today.tempmax}°C`;
+}
+
 locationForm.addEventListener('submit', (event) => {
     event.preventDefault();
     fetchWeather(location.value)
         .then(data => processWeatherData(data))
-        .then(data => console.log(data))
+        .then(data => displayWeather(data))
         .catch(error => console.log(error))
 })
