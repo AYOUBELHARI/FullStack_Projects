@@ -80,3 +80,7 @@ Weather data provided by [Visual Crossing Weather](https://www.visualcrossing.co
 - Converting temperatures between Celsius and Fahrenheit.
 - Using Webpack to bundle application assets.
 - Building a responsive user interface.
+
+## Live Demo
+
+[View Live Site](https://ayoubelhari.github.io/Weather-App/)
