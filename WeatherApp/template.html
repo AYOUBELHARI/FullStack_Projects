@@ -13,6 +13,9 @@
         <button type="submit">Get Weather</button>
     </form>
 
+    <p id="error-message" role="alert"></p>
+    <p id="loading-message" aria-live="polite"></p>
+    
     <section id="weather-display">
         <h1 id="location-point"></h1>
 
@@ -30,6 +33,12 @@
         </section>
 
         <button id="unit-toggle" type="button">Switch to °F</button>
+        <p>
+            Weather data provided by
+            <a href="https://www.visualcrossing.com/" target="_blank" rel="noopener noreferrer">
+                Visual Crossing Weather
+            </a>
+        </p>
     </section>
 </body>
 </html>

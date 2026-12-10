@@ -12,6 +12,8 @@ const todayMinmax = document.querySelector('#today-minmax')
 const tempMin = document.querySelector('#temp-min')
 const tempMax = document.querySelector('#temp-max')
 const unitToggle = document.querySelector('#unit-toggle')
+const errorMessage = document.querySelector('#error-message');
+const loadingMessage = document.querySelector('#loading-message');
 let currentWeather = null
 let currentUnit = 'C'
 
@@ -88,11 +90,19 @@ unitToggle.addEventListener('click', (event) => {
 
 locationForm.addEventListener('submit', (event) => {
     event.preventDefault();
+    errorMessage.textContent = '';
+    loadingMessage.textContent = 'Loading weather...';
     fetchWeather(location.value)
         .then(data => processWeatherData(data))
         .then(data => {
             currentWeather = data
             displayWeather(currentWeather)
         })
-        .catch(error => console.log(error))
+        .catch(error => {
+            console.error('Error fetching weather data:', error);
+            errorMessage.textContent = 'Unable to retrieve weather. Please check the location and try again.';
+        })
+        .finally(() => {
+            loadingMessage.textContent = '';
+        })
 })
