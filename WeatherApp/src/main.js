@@ -36,7 +36,12 @@ function processWeatherData(data) {
     }
 }
 
-fetchWeather('Rabat, Morocco')
-    .then(data => processWeatherData(data))
-    .then(data => console.log(data))
-    .catch(error => console.log(error))
+const locationForm = document.querySelector('#location-form')
+const location = document.querySelector('#location')
+locationForm.addEventListener('submit', (event) => {
+    event.preventDefault();
+    fetchWeather(location.value)
+        .then(data => processWeatherData(data))
+        .then(data => console.log(data))
+        .catch(error => console.log(error))
+})
