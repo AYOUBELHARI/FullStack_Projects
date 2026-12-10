@@ -8,8 +8,35 @@ async function fetchWeather(location) {
         const data = await response.json()
         return data;
     } catch(error) {
-        console.error(`Error: ${error}`)
+        throw error
+    }
+}
+
+function processWeatherData(data) {
+    const location = data.resolvedAddress;
+    const timezone = data.timezone;
+    const current = {
+        temp: data.currentConditions.temp,
+        feelslike: data.currentConditions.feelslike,
+        humidity: data.currentConditions.humidity,
+        conditions: data.currentConditions.conditions,
+        icon: data.currentConditions.icon
+    }; // Current weather properties
+    const today = {
+        tempmax: data.days[0].tempmax,
+        tempmin: data.days[0].tempmin,
+        conditions: data.days[0].conditions,
+        icon: data.days[0].icon
+    }; // Today's forecast properties
+    return {
+        location,
+        timezone,
+        current,
+        today
     }
 }
 
 fetchWeather('Rabat, Morocco')
+    .then(data => processWeatherData(data))
+    .then(data => console.log(data))
+    .catch(error => console.log(error))
