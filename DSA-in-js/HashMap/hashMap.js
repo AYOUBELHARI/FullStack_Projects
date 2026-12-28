@@ -146,6 +146,7 @@ class HashMap {
 }
 
 const test = new HashMap()
+
 test.set('apple', 'red')
 test.set('banana', 'yellow')
 test.set('carrot', 'orange')
