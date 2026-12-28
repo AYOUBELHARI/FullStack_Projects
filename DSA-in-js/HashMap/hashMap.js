@@ -22,6 +22,9 @@ class HashMap {
 
     set(key, value) {
         const index = this.hash(key)
+        if (index < 0 || index >= this.buckets.length) {
+            throw new Error("Trying to access index out of bounds")
+        }
 
         for(const pair of this.buckets[index]) {
             if (pair[0] === key) {
@@ -38,6 +41,9 @@ class HashMap {
 
     get(key) {
         const index = this.hash(key)
+        if (index < 0 || index >= this.buckets.length) {
+            throw new Error("Trying to access index out of bounds")
+        }
 
         for (const pair of this.buckets[index]) {
             if(pair[0] === key) return pair[1]
@@ -48,6 +54,9 @@ class HashMap {
 
     has(key) {
         const index = this.hash(key)
+        if (index < 0 || index >= this.buckets.length) {
+            throw new Error("Trying to access index out of bounds")
+        }
 
         for (const pair of this.buckets[index]) {
             if (pair[0] === key) return true
@@ -58,6 +67,10 @@ class HashMap {
 
     remove(key) {
         const bucketsIndex = this.hash(key)
+        if (bucketsIndex < 0 || bucketsIndex >= this.buckets.length) {
+            throw new Error("Trying to access index out of bounds")
+        }
+
         const pairIndex = this.buckets[bucketsIndex].findIndex(pair => pair[0] === key)
         if(pairIndex >= 0) {
             this.buckets[bucketsIndex].splice(pairIndex, 1)
@@ -133,55 +146,30 @@ class HashMap {
 }
 
 const test = new HashMap()
+test.set('apple', 'red')
+test.set('banana', 'yellow')
+test.set('carrot', 'orange')
+test.set('dog', 'brown')
+test.set('elephant', 'gray')
+test.set('frog', 'green')
+test.set('grape', 'purple')
+test.set('hat', 'black')
+test.set('ice cream', 'white')
+test.set('jacket', 'blue')
+test.set('kite', 'pink')
+test.set('lion', 'golden')
+test.set('apple', 'green')
+test.set('dog', 'black')
+test.set('jacket', 'red')
+test.set('moon', 'silver')
 
-// console.log(test.capacity)
-// console.log(test.loadFactor)
-// console.log(test.size)
-// console.log(test.buckets.length)
-
-// test.buckets[0].push(['apple', 'red'])
-
-// console.log(test.buckets[0])
-// console.log(test.buckets[1])
-
-// console.log(test.hash('apple'))
-// console.log(test.hash('banana'))
-// console.log(test.hash('elephant'))
-
-// test.set('apple', 'yellow')
-// test.set('banana', 'yellow')
-// test.set('apple', 'green')
-// test.set('orange', 'orange')
-// test.set('strawberry', 'red')
-// test.set('apple', 'red')
-
-// console.log(test.size)
-// console.log(test.buckets[10])
-// console.log(test.buckets[5])
-
-// console.log(test.get('apple'))
-// console.log(test.get('unknown'))
-// console.log(test.has('banana'))
-// console.log(test.has('unknown'))
-
-// console.log(test.remove('apple'))
-// console.log(test.remove('unknown'))
-// console.log(test.length())
-
-// console.log(test.keys())
-// console.log(test.values())
-// console.log(test.entries())
-// test.clear()
-// console.log(test.entries())
-
-for (let i = 1; i <= 13; i++) {
-    test.set(`key${i}`, `value${i}`)
-}
-
-console.log(test.capacity)      // 32
-console.log(test.buckets.length) // 32
-console.log(test.size)          // 13
-console.log(test.entries())     // 13 entries
-
-console.log(test.get('key1'))
-console.log(test.get('key13'))
+console.log(test.entries()) // [['apple', 'green'], ['banana', 'yellow'], ['carrot', 'orange'], ['dog', 'black'], ['elephant', 'gray'], ['frog', 'green'], ['grape', 'purple'], ['hat', 'black'], ['ice cream', 'white'], ['jacket', 'red'], ['kite', 'pink'], ['lion', 'golden'], ['moon', 'silver']]
+console.log(test.get('apple')) // 'green'
+console.log(test.get('banana')) // 'yellow'
+console.log(test.has('carrot')) // true
+console.log(test.has('zebra')) // false
+console.log(test.remove('dog')) // true
+console.log(test.entries()) // [['apple', 'green'], ['banana', 'yellow'], ['carrot', 'orange'], ['elephant', 'gray'], ['frog', 'green'], ['grape', 'purple'], ['hat', 'black'], ['ice cream', 'white'], ['jacket', 'red'], ['kite', 'pink'], ['lion', 'golden'], ['moon', 'silver']]
+console.log(test.length()) // 12
+console.log(test.keys()) // ['apple', 'banana', 'carrot', 'elephant', 'frog', 'grape', 'hat', 'ice cream', 'jacket', 'kite', 'lion', 'moon']
+console.log(test.values()) // ['green', 'yellow', 'orange', 'gray', 'green', 'purple', 'black', 'white', 'red', 'pink', 'golden', 'silver']
