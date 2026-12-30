@@ -79,35 +79,50 @@ class Tree {
     }
 
     findParent(value) {
-        let parentNode = this.root
-        if (value === parentNode.data) return null
-        else if (value < parentNode.data) {
-            let currentNode = parentNode.left
-            while(currentNode) {
-                if (value === currentNode.data) return parentNode
-                else if (value < currentNode.data) {
-                    parentNode = currentNode
-                    currentNode = currentNode.left
-                } else {
-                    parentNode = currentNode
-                    currentNode = currentNode.right
-                }
+        let currentNode = this.root
+        let parentNode = null
+        while(currentNode) {
+            if (value === currentNode.data) return parentNode
+            else if (value < currentNode.data) {
+                parentNode = currentNode
+                currentNode = currentNode.left
+            } else {
+                parentNode = currentNode
+                currentNode = currentNode.right
             }
-            return null
-        } else {
-            let currentNode = parentNode.right
-            while(currentNode) {
-                if (value === currentNode.data) return parentNode
-                else if (value < currentNode.data) {
-                    parentNode = currentNode
-                    currentNode = currentNode.left
-                } else {
-                    parentNode = currentNode
-                    currentNode = currentNode.right
-                }
-            }
-            return null
         }
+        return null
+    }
+
+    deleteItem(value) {
+        let currentNode = this.findNode(value)
+        let parentNode = this.findParent(value)
+        if (!currentNode) return
+        if (!currentNode.left && !currentNode.right) {
+            if (!parentNode) { this.root = null; return }
+            if (parentNode.left === currentNode) parentNode.left = null
+            else parentNode.right = null
+        } else if (!currentNode.right) {
+            if (!parentNode) { this.root = this.root.left; return }
+            if (parentNode.left === currentNode) parentNode.left = currentNode.left
+            else parentNode.right = currentNode.left
+        } else if (!currentNode.left) {
+            if (!parentNode) { this.root = this.root.right; return }
+            if (parentNode.left === currentNode) parentNode.left = currentNode.right
+            else parentNode.right = currentNode.right
+        } else {
+            const successor = this.inOrderSuccessor(currentNode)
+            this.deleteItem(successor)
+            currentNode.data = successor
+        }
+    }
+
+    inOrderSuccessor(node) {
+        let currentNode = node.right
+        while(currentNode.left) {
+            currentNode = currentNode.left
+        }
+        return currentNode.data
     }
 }
 
@@ -123,16 +138,61 @@ const prettyPrint = (node, prefix = '', isLeft = true) => {
     prettyPrint(node.left, `${prefix}${isLeft ? '    ' : '│   '}`, true)
 }
 
-const testTree = new Tree([1, 7, 4, 23, 8, 9, 4, 3, 5, 7, 9])
-
-testTree.insert(6)
-testTree.insert(10)
-testTree.insert(6) // Duplicate: should do nothing
-testTree.insert(2)
-
+console.log('Test full tree (deletion)')
+const testTree = new Tree([1, 2, 3, 4, 5, 6, 7])
+console.log('Before')
+prettyPrint(testTree.root)
+console.log('Deleting 4')
+testTree.deleteItem(4)
+console.log('After')
 prettyPrint(testTree.root)
 
-console.log(testTree.findParent(4).data)  // 7
-console.log(testTree.findParent(23).data) // 9
-console.log(testTree.findParent(7))       // null
-console.log(testTree.findParent(100))     // null
+console.log('Test single Tree (deletion)')
+console.log('Before')
+const singleTree = new Tree([10])
+prettyPrint(singleTree.root)
+singleTree.deleteItem(10)
+console.log('Deleting 10')
+console.log('After')
+prettyPrint(singleTree.root)
+
+console.log('Test left child Tree (deletion)')
+const leftChildTree = new Tree([1, 2, 3, 4, 5])
+console.log('Before')
+prettyPrint(leftChildTree.root)
+console.log('Deleting 5')
+leftChildTree.deleteItem(5)
+console.log('After')
+prettyPrint(leftChildTree.root)
+
+console.log('Test right child Tree (deletion)')
+const rightChildTree = new Tree([1, 2, 3, 4, 6])
+rightChildTree.insert(5)
+console.log('Before')
+prettyPrint(rightChildTree.root)
+console.log('Deleting 4')
+rightChildTree.deleteItem(4)
+console.log('After')
+prettyPrint(rightChildTree.root)
+
+console.log('--------------------------right')
+const rightTree = new Tree([1])
+rightTree.insert(2)
+rightTree.insert(3)
+console.log('Before')
+prettyPrint(rightTree.root)
+console.log('Deleting 1')
+rightTree.deleteItem(1)
+console.log('After')
+prettyPrint(rightTree.root)
+
+console.log('--------------------------left')
+const leftTree = new Tree([3])
+leftTree.insert(2)
+leftTree.insert(1)
+console.log('Before')
+prettyPrint(leftTree.root)
+console.log('Deleting 3')
+leftTree.deleteItem(3)
+console.log('After')
+prettyPrint(leftTree.root)
