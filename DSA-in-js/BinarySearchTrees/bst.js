@@ -11,20 +11,20 @@ class Tree {
         const sortedArray = this.prepare(array)
         this.root = this.buildTree(sortedArray)
     }
-
+    
     buildTree(array) {
         if (array.length === 0) return null
-
+        
         const middle = Math.floor(array.length / 2)
         const root = new Node(array[middle])
         root.left = this.buildTree(array.slice(0, middle))
         root.right = this.buildTree(array.slice(middle + 1))
         return root
     }
-
+    
     prepare(array) {
         if (!Array.isArray(array)) return null
-
+        
         const sortedArray = [...new Set(array)].sort((a, b) => a - b)
         return sortedArray
     }
@@ -41,7 +41,7 @@ class Tree {
         }
         return false
     }
-
+    
     insert(value) {
         if (!value) return
         const newNode = new Node(value)
@@ -64,7 +64,7 @@ class Tree {
         }
         return
     }
-
+    
     findNode(value) {
         let currentNode = this.root
         while (currentNode) {
@@ -77,7 +77,7 @@ class Tree {
         }
         return null
     }
-
+    
     findParent(value) {
         let currentNode = this.root
         let parentNode = null
@@ -93,7 +93,7 @@ class Tree {
         }
         return null
     }
-
+    
     deleteItem(value) {
         let currentNode = this.findNode(value)
         let parentNode = this.findParent(value)
@@ -116,7 +116,7 @@ class Tree {
             currentNode.data = successor
         }
     }
-
+    
     inOrderSuccessor(node) {
         let currentNode = node.right
         while(currentNode.left) {
@@ -124,75 +124,118 @@ class Tree {
         }
         return currentNode.data
     }
+    
+    inOrder(callback) {
+        const inOrderTraversal = (node) => {
+            if (!node) return
+            inOrderTraversal(node.left)
+            callback(node.data)
+            inOrderTraversal(node.right)
+        }
+        inOrderTraversal(this.root)
+    }
+
+    preOrder(callback) {
+        const preOrderTraversal = (node) => {
+            if (!node) return
+            callback(node.data)
+            preOrderTraversal(node.left)
+            preOrderTraversal(node.right)
+        }
+        preOrderTraversal(this.root)
+    }
+
+    postOrder(callback) {
+        const postOrderTraversal = (node) => {
+            if (!node) return
+            postOrderTraversal(node.left)
+            postOrderTraversal(node.right)
+            callback(node.data)
+        }
+        postOrderTraversal(this.root)
+    }
 }
 
 const prettyPrint = (node, prefix = '', isLeft = true) => {
     if (node === null || node === undefined) {
         return
     }
-
+    
     prettyPrint(node.right, `${prefix}${isLeft ? '│   ' : '    '}`, false)
-
+    
     console.log(`${prefix}${isLeft ? '└── ' : '┌── '}${node.data}`)
-
+    
     prettyPrint(node.left, `${prefix}${isLeft ? '    ' : '│   '}`, true)
 }
 
-console.log('Test full tree (deletion)')
-const testTree = new Tree([1, 2, 3, 4, 5, 6, 7])
-console.log('Before')
-prettyPrint(testTree.root)
-console.log('Deleting 4')
-testTree.deleteItem(4)
-console.log('After')
-prettyPrint(testTree.root)
+const in_values = []
+const pre_values = []
+const post_values = []
+const tree = new Tree([4, 2, 6, 1, 3, 5, 7])
 
-console.log('Test single Tree (deletion)')
-console.log('Before')
-const singleTree = new Tree([10])
-prettyPrint(singleTree.root)
-singleTree.deleteItem(10)
-console.log('Deleting 10')
-console.log('After')
-prettyPrint(singleTree.root)
+prettyPrint(tree.root)
+tree.inOrder((value) => in_values.push(value))
+console.log(`expected: [1, 2, 3, 4, 5, 6, 7], output:`, in_values) // [1, 2, 3, 4, 5, 6, 7]
+tree.preOrder((value) => pre_values.push(value))
+console.log(`expected: [4, 2, 1, 3, 6, 5, 7], output:`, pre_values) // [4, 2, 1, 3, 6, 5, 7]
+tree.postOrder((value) => post_values.push(value))
+console.log(`expected: [1, 3, 2, 5, 7, 6, 4], output:`, post_values) // [1, 3, 2, 5, 7, 6, 4]
 
-console.log('Test left child Tree (deletion)')
-const leftChildTree = new Tree([1, 2, 3, 4, 5])
-console.log('Before')
-prettyPrint(leftChildTree.root)
-console.log('Deleting 5')
-leftChildTree.deleteItem(5)
-console.log('After')
-prettyPrint(leftChildTree.root)
-
-console.log('Test right child Tree (deletion)')
-const rightChildTree = new Tree([1, 2, 3, 4, 6])
-rightChildTree.insert(5)
-console.log('Before')
-prettyPrint(rightChildTree.root)
-console.log('Deleting 4')
-rightChildTree.deleteItem(4)
-console.log('After')
-prettyPrint(rightChildTree.root)
-
-console.log('--------------------------right')
-const rightTree = new Tree([1])
-rightTree.insert(2)
-rightTree.insert(3)
-console.log('Before')
-prettyPrint(rightTree.root)
-console.log('Deleting 1')
-rightTree.deleteItem(1)
-console.log('After')
-prettyPrint(rightTree.root)
-
-console.log('--------------------------left')
-const leftTree = new Tree([3])
-leftTree.insert(2)
-leftTree.insert(1)
-console.log('Before')
-prettyPrint(leftTree.root)
-console.log('Deleting 3')
-leftTree.deleteItem(3)
-console.log('After')
-prettyPrint(leftTree.root)
+// console.log('Test full tree (deletion)')
+// const testTree = new Tree([1, 2, 3, 4, 5, 6, 7])
+// console.log('Before')
+// prettyPrint(testTree.root)
+// console.log('Deleting 4')
+// testTree.deleteItem(4)
+// console.log('After')
+// prettyPrint(testTree.root)
+// 
+// console.log('Test single Tree (deletion)')
+// console.log('Before')
+// const singleTree = new Tree([10])
+// prettyPrint(singleTree.root)
+// singleTree.deleteItem(10)
+// console.log('Deleting 10')
+// console.log('After')
+// prettyPrint(singleTree.root)
+// 
+// console.log('Test left child Tree (deletion)')
+// const leftChildTree = new Tree([1, 2, 3, 4, 5])
+// console.log('Before')
+// prettyPrint(leftChildTree.root)
+// console.log('Deleting 5')
+// leftChildTree.deleteItem(5)
+// console.log('After')
+// prettyPrint(leftChildTree.root)
+// 
+// console.log('Test right child Tree (deletion)')
+// const rightChildTree = new Tree([1, 2, 3, 4, 6])
+// rightChildTree.insert(5)
+// console.log('Before')
+// prettyPrint(rightChildTree.root)
+// console.log('Deleting 4')
+// rightChildTree.deleteItem(4)
+// console.log('After')
+// prettyPrint(rightChildTree.root)
+// 
+// console.log('--------------------------right')
+// const rightTree = new Tree([1])
+// rightTree.insert(2)
+// rightTree.insert(3)
+// console.log('Before')
+// prettyPrint(rightTree.root)
+// console.log('Deleting 1')
+// rightTree.deleteItem(1)
+// console.log('After')
+// prettyPrint(rightTree.root)
+// 
+// console.log('--------------------------left')
+// const leftTree = new Tree([3])
+// leftTree.insert(2)
+// leftTree.insert(1)
+// console.log('Before')
+// prettyPrint(leftTree.root)
+// console.log('Deleting 3')
+// leftTree.deleteItem(3)
+// console.log('After')
+// prettyPrint(leftTree.root)
