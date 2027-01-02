@@ -154,6 +154,23 @@ class Tree {
         }
         postOrderTraversal(this.root)
     }
+
+    height(node) {
+        if (!node) return -1
+        return 1 + Math.max(this.height(node.left), this.height(node.right))
+    }
+
+    depth(node) {
+        let currentNode = this.root
+        let depth = 0
+        while(currentNode) {
+            if (node === currentNode) return depth
+            else if(node.data > currentNode.data) { currentNode = currentNode.right }
+            else { currentNode = currentNode.left }
+            depth++
+        }
+        return -1
+    }
 }
 
 const prettyPrint = (node, prefix = '', isLeft = true) => {
@@ -168,18 +185,31 @@ const prettyPrint = (node, prefix = '', isLeft = true) => {
     prettyPrint(node.left, `${prefix}${isLeft ? '    ' : '│   '}`, true)
 }
 
-const in_values = []
-const pre_values = []
-const post_values = []
-const tree = new Tree([4, 2, 6, 1, 3, 5, 7])
+const tree = new Tree([1, 2, 3, 4, 5, 6, 7, 8])
 
 prettyPrint(tree.root)
-tree.inOrder((value) => in_values.push(value))
-console.log(`expected: [1, 2, 3, 4, 5, 6, 7], output:`, in_values) // [1, 2, 3, 4, 5, 6, 7]
-tree.preOrder((value) => pre_values.push(value))
-console.log(`expected: [4, 2, 1, 3, 6, 5, 7], output:`, pre_values) // [4, 2, 1, 3, 6, 5, 7]
-tree.postOrder((value) => post_values.push(value))
-console.log(`expected: [1, 3, 2, 5, 7, 6, 4], output:`, post_values) // [1, 3, 2, 5, 7, 6, 4]
+// console.log(tree.height(tree.root))       // 3
+// console.log(tree.height(tree.root.left))  // 2
+// console.log(tree.height(tree.root.right)) // 1
+// console.log(tree.height(tree.root.left.left)) // 1
+
+console.log(tree.depth(tree.root))            // 0
+console.log(tree.depth(tree.root.left))       // 1
+console.log(tree.depth(tree.root.right.right)) // 2
+console.log(tree.depth(tree.root.left.left.left))  // 3
+
+// const in_values = []
+// const pre_values = []
+// const post_values = []
+// const tree = new Tree([4, 2, 6, 1, 3, 5, 7])
+// 
+// prettyPrint(tree.root)
+// tree.inOrder((value) => in_values.push(value))
+// console.log(`expected: [1, 2, 3, 4, 5, 6, 7], output:`, in_values) // [1, 2, 3, 4, 5, 6, 7]
+// tree.preOrder((value) => pre_values.push(value))
+// console.log(`expected: [4, 2, 1, 3, 6, 5, 7], output:`, pre_values) // [4, 2, 1, 3, 6, 5, 7]
+// tree.postOrder((value) => post_values.push(value))
+// console.log(`expected: [1, 3, 2, 5, 7, 6, 4], output:`, post_values) // [1, 3, 2, 5, 7, 6, 4]
 
 // console.log('Test full tree (deletion)')
 // const testTree = new Tree([1, 2, 3, 4, 5, 6, 7])
