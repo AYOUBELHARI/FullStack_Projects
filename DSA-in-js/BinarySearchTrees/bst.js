@@ -171,6 +171,26 @@ class Tree {
         }
         return -1
     }
+
+    isBalanced() {
+        const checkBalance = (node) => {
+            if (!node) return 0
+            const leftHeight = checkBalance(node.left)
+            if (leftHeight === -1) return -1
+            const rightHeight = checkBalance(node.right)
+            if (rightHeight === -1) return -1
+            if (Math.abs(leftHeight - rightHeight) > 1) return -1
+            return 1 + Math.max(leftHeight, rightHeight)
+        }
+        return checkBalance(this.root) !== -1
+    }
+
+    rebalance() {
+        if(this.isBalanced()) { console.log('the Tree is balanced'); return }
+        const sorted = []
+        this.inOrder((value) => sorted.push(value))
+        this.root = this.buildTree(sorted)
+    }
 }
 
 const prettyPrint = (node, prefix = '', isLeft = true) => {
@@ -185,18 +205,47 @@ const prettyPrint = (node, prefix = '', isLeft = true) => {
     prettyPrint(node.left, `${prefix}${isLeft ? '    ' : '│   '}`, true)
 }
 
-const tree = new Tree([1, 2, 3, 4, 5, 6, 7, 8])
+// const tree = new Tree([1])
+// 
+// tree.insert(2)
+// tree.insert(3)
+// tree.insert(4)
+// tree.insert(5)
+// tree.insert(6)
+// tree.insert(7)
+// 
+// console.log(tree.isBalanced()) // false
+// 
+// tree.rebalance()
+// 
+// console.log(tree.isBalanced()) // true
+// 
+// prettyPrint(tree.root)
+// 
+// tree.rebalance() // is balanced
 
-prettyPrint(tree.root)
+// const balancedTree = new Tree([1, 2, 3, 4, 5, 6, 7])
+// console.log(balancedTree.isBalanced()) // true
+// 
+// const unbalancedTree = new Tree([1])
+// unbalancedTree.insert(2)
+// unbalancedTree.insert(3)
+// unbalancedTree.insert(4)
+// 
+// console.log(unbalancedTree.isBalanced()) // false
+
+// const tree = new Tree([1, 2, 3, 4, 5, 6, 7, 8])
+// 
+// prettyPrint(tree.root)
 // console.log(tree.height(tree.root))       // 3
 // console.log(tree.height(tree.root.left))  // 2
 // console.log(tree.height(tree.root.right)) // 1
 // console.log(tree.height(tree.root.left.left)) // 1
-
-console.log(tree.depth(tree.root))            // 0
-console.log(tree.depth(tree.root.left))       // 1
-console.log(tree.depth(tree.root.right.right)) // 2
-console.log(tree.depth(tree.root.left.left.left))  // 3
+// 
+// console.log(tree.depth(tree.root))            // 0
+// console.log(tree.depth(tree.root.left))       // 1
+// console.log(tree.depth(tree.root.right.right)) // 2
+// console.log(tree.depth(tree.root.left.left.left))  // 3
 
 // const in_values = []
 // const pre_values = []
